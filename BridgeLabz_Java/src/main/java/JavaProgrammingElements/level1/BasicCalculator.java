@@ -1,8 +1,24 @@
 package JavaProgrammingElements.level1;
+/*
+11. Write a program to accept two floating-point numbers and perform addition, subtraction, multiplication, and division.
+
+
+Hint =>
+1. Read the two numbers from the user using a Scanner object.
+2. Calculate the sum, difference, and product using arithmetic operators.
+3. Divide the first number by the second number to calculate the quotient.
+4. Display the results of all four arithmetic operations and close the Scanner resource.
+
+
+* Author: Shivangi Singh
+* Date: 16-12-2026
+*/
 
 import java.util.Scanner;
 
+// Class containing the solution for the documented practice problem.
 public class BasicCalculator {
+    // Entry point: starts execution of this program.
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
@@ -27,6 +43,7 @@ public class BasicCalculator {
                 + addition + ", " + subtraction + ", "
                 + multiplication + " and " + division);
 
+        // Release the input resource after all values have been processed.
         input.close();
     }
 }

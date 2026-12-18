@@ -1,8 +1,24 @@
 package JavaProgrammingElements.level1;
+/*
+14. Write a program to accept a distance in feet and convert it into yards and miles using 3 feet = 1 yard and 1760 yards = 1 mile.
+
+
+Hint =>
+1. Read the distance in feet from the user.
+2. Divide the distance in feet by 3 to convert it into yards.
+3. Divide the yard value by 1760 to convert it into miles.
+4. Display the distance in feet, yards, and miles, then close the Scanner resource.
+
+
+* Author: Shivangi Singh
+* Date: 16-12-2026
+*/
 
 import java.util.Scanner;
 
-public class DistanceInFeetToYardAndMiles {
+// Class containing the solution for the documented practice problem.
+public class DistanceInFeetToYardAndMile {
+    // Entry point: starts execution of this program.
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
@@ -21,6 +37,7 @@ public class DistanceInFeetToYardAndMiles {
                 + ", in yards is " + distanceInYards
                 + " and in miles is " + distanceInMiles);
 
+        // Release the input resource after all values have been processed.
         input.close();
     }
 }

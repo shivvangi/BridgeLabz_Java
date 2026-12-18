@@ -1,8 +1,26 @@
 package JavaProgrammingElements.level2;
+/*
+8. Write a program to accept a traveller's name, starting city, intermediate city, destination city, distances for both journey segments, and travel times; then calculate total distance and total travel time.
+
+
+Hint =>
+1. Read the traveller's name and the three city names.
+2. Read the distances for the starting-to-intermediate and intermediate-to-destination segments.
+3. Read hours and minutes for each journey segment.
+4. Add the segment distances to obtain total distance.
+5. Convert each journey time into minutes, add them, and display the complete travel details.
+6. Close the Scanner resource.
+
+
+* Author: Shivangi Singh
+* Date: 17-12-2026
+*/
 
 import java.util.Scanner;
 
+// Class containing the solution for the documented practice problem.
 public class TravelComputation {
+    // Entry point: starts execution of this program.
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -57,6 +75,7 @@ public class TravelComputation {
                 " miles and the Total Time taken is " +
                 totalTime + " minutes");
 
+        // Release the input resource after all values have been processed.
         sc.close();
     }
 }

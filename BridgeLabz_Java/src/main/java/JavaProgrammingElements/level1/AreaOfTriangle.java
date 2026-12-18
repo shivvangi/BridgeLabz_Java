@@ -1,8 +1,23 @@
 package JavaProgrammingElements.level1;
+/*
+12. Write a program to accept the base and height of a triangle and calculate its area using the formula area = (base * height) / 2.
+
+
+Hint =>
+1. Read the base and height of the triangle from the user.
+2. Multiply the base by the height and divide the result by 2.
+3. Display the area of the triangle and close the Scanner resource.
+
+
+* Author: Shivangi Singh
+* Date: 16-12-2026
+*/
 
 import java.util.Scanner;
 
+// Class containing the solution for the documented practice problem.
 public class AreaOfTriangle {
+    // Entry point: starts execution of this program.
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
@@ -18,6 +33,7 @@ public class AreaOfTriangle {
 
         System.out.println("Area of the triangle: " + area);
 
+        // Release the input resource after all values have been processed.
         input.close();
     }
 }
