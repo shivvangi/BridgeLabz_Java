@@ -24,7 +24,7 @@ public class LeapYear {
         System.out.println("Enter the year: ");
         int y = sc.nextInt();
 
-        // Check whether the year is greater than 1582
+        // Check whether the year value is greater than 1582
         if (y < 1582) {
             System.out.println("Not a Leap Year");
         }
