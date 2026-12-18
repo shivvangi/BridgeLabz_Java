@@ -24,6 +24,10 @@ public class LeapYear {
         System.out.println("Enter the year: ");
         int y = sc.nextInt();
 
+        // Check whether the year is greater than 1582
+        if (y < 1582) {
+            System.out.println("Not a Leap Year");
+        }
         // Check whether the year is divisible by 400
         if (y % 400 == 0) {
             System.out.println("Leap Year");
