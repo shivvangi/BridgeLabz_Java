@@ -26,7 +26,7 @@ public class leapYearLogic {
         int y = sc.nextInt();
 
         // Check leap year conditions using logical AND and OR operators
-        if ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0) {
+        if (y>=1582 && ((y % 4 == 0 && y % 100 != 0) || y % 400 == 0)) {
             System.out.println("Leap Year");
         } else {
             System.out.println("Not a Leap Year");
