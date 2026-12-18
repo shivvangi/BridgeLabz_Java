@@ -1,8 +1,6 @@
 
 package JavaControlFlows.level2;
 
-import jdk.jshell.SourceCodeAnalysis;
-
 import java.util.Scanner;
 
 /*
@@ -11,9 +9,9 @@ import java.util.Scanner;
  * Program: findMultiple
  *
  * Explanation:
- * This program accepts a number between 0 and 100.
- * It checks whether the number divides the values in the
- * specified range completely and prints the matching values.
+ * This program accepts a number below 100.
+ * It finds and prints all multiples of that number
+ * from 100 down to 1.
  */
 
 public class findMultiple {
@@ -22,28 +20,31 @@ public class findMultiple {
         // Create Scanner object to accept user input
         Scanner sc = new Scanner(System.in);
 
-        // Read a number within the range of 0 to 100
+        // Read user input
         System.out.println("Enter the number below 100: ");
         int number = sc.nextInt();
 
-        // Check whether the entered number is within the valid range
-        if (number <= 100 && number >= 0) {
+        // Check whether the entered number is valid
+        if (number > 0 && number < 100) {
             // Iterate from 100 down to 1
-            for (int i = 100; i <= 1; i--) {
-                // Check whether the current value is divisible by the input number
-                if (number % i == 0) {
-                    // Print the matching value
+            for (int i = 100; i >= 1; i--) {
+                // Check whether i is a multiple of number
+                if (i % number == 0) {
+
+                    // Print the multiple
                     System.out.println(i);
-                    // Continue with the next iteration
+
+                    // Move to the next iteration
                     continue;
                 }
             }
         } else {
 
-            // Display an error message for an invalid number
-            System.out.println("invalid");
+            // Display error message
+            System.out.println("Invalid input");
         }
-        // Close the Scanner stream
+        // Close Scanner
         sc.close();
     }
 }
+
