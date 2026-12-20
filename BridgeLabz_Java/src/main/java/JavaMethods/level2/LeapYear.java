@@ -16,7 +16,7 @@ package JavaMethods.level2;
 
 import java.util.Scanner;
 
-public class LeapYearMethod {
+public class LeapYear {
     // Check whether a year is a leap year
     public static boolean isLeapYear(int year) {
         return year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);
