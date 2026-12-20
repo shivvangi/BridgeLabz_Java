@@ -84,27 +84,3 @@ public class NumberCheckerDigitSums {
         sc.close();
     }
 }
-
-
-==========================================================================================
-level3/NumberCheckerFactors.java
-==========================================================================================
-
-        package JavaMethods.level3;
-
-/*
- * Author: Shivangi Singh
- * Date: December 20, 2026
- * Program: NumberCheckerFactors
- *
- * Explanation:
- * This program accepts an integer and uses static methods to find and store all of its factors in an array.
- * The factor method uses one loop to count the factors and another loop to populate the correctly sized array.
- * Other methods use this array to calculate the greatest factor, sum, product, and product of the cubes of the factors.
- * The program also checks whether the number is perfect, abundant, deficient, or strong by applying the definitions in the practice sheet.
- * The main() method displays the factors and the results of all number-property checks.
-
- */
-
-import java.util.Scanner;
-
