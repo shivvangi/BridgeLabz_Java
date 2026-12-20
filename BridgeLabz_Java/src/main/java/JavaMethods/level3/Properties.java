@@ -16,7 +16,7 @@ package JavaMethods.level3;
 
 import java.util.Scanner;
 
-public class NumberCheckerProperties {
+public class Properties {
     // Count the digits in a number
     public static int countDigits(int number) {
         if (number == 0) return 1;
