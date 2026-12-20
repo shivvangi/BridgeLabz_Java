@@ -17,7 +17,7 @@ package JavaMethods.level3;
 import java.util.Scanner;
 import java.util.Arrays;
 
-public class NumberCheckerPalindromeDuck {
+public class PalindromeDuck {
     // Count the digits in a number
     public static int countDigits(int number) {
         if (number == 0) return 1;
