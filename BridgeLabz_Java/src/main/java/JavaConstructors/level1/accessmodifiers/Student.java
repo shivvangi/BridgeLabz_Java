@@ -3,7 +3,6 @@ package JavaConstructors.level1.accessmodifiers;
 
 /*
  * Author: Shivangi Singh
- * Date: December 19, 2026
  * Program: Student
  *
  * Explanation:
