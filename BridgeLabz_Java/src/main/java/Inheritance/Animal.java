@@ -16,7 +16,7 @@ package Inheritance;
  * the overridden makeSound() method.
  */
 
-class AnimalHierarchy {
+class Animal {
 
     // Declare common attributes of all animals
     protected String name;
@@ -40,7 +40,7 @@ class AnimalHierarchy {
     }
 }
 
-class Dog extends AnimalHierarchy {
+class Dog extends Animal {
 
     // Create a constructor for Dog
     public Dog(String name, int age) {
@@ -54,7 +54,7 @@ class Dog extends AnimalHierarchy {
     }
 }
 
-class Cat extends AnimalHierarchy {
+class Cat extends Animal {
 
     // Create a constructor for Cat
     public Cat(String name, int age) {
@@ -68,7 +68,7 @@ class Cat extends AnimalHierarchy {
     }
 }
 
-class Bird extends AnimalHierarchy {
+class Bird extends Animal {
 
     // Create a constructor for Bird
     public Bird(String name, int age) {
@@ -87,7 +87,7 @@ public class AnimalHierarchy {
     public static void main(String[] args) {
 
         // Create an array of Animal references
-        AnimalHierarchy[] animals = new AnimalHierarchy[][3];
+        Animal[] animals = new Animal[3];
 
         // Store different subclass objects in the array
         animals[0] = new Dog("Bruno", 3);
@@ -95,7 +95,7 @@ public class AnimalHierarchy {
         animals[2] = new Bird("Tweety", 1);
 
         // Iterate through all animal objects
-        for (AnimalHierarchy animal : animals) {
+        for (Animal animal : animals) {
 
             // Display common animal details
             animal.displayDetails();
