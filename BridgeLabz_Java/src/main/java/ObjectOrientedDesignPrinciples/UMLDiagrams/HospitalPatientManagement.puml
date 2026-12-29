@@ -1,0 +1,51 @@
+
+' ============================================================
+' File Name : HospitalPatientManagement.puml
+' Description : UML Class Diagram for Hospital Patient
+'               Management System
+' Concepts : Encapsulation, Inheritance, Polymorphism,
+'            Abstract Class and Interface
+' ============================================================
+
+@startuml
+
+title Hospital Patient Management - Class Diagram
+
+abstract class Patient {
+    - patientId : int
+    - name : String
+    - age : int
+    - diagnosis : String
+    - medicalHistory : String
+    + getPatientId() : int
+    + getName() : String
+    + getAge() : int
+    + setDiagnosis(diagnosis : String) : void
+    + getPatientDetails() : void
+    {abstract} + calculateBill() : double
+}
+
+class InPatient {
+    - numberOfDays : int
+    - roomCharge : double
+    + calculateBill() : double
+}
+
+class OutPatient {
+    - consultationFee : double
+    - medicineCharge : double
+    + calculateBill() : double
+}
+
+interface MedicalRecord {
+    + addRecord(record : String) : void
+    + viewRecords() : void
+}
+
+Patient <|-- InPatient
+Patient <|-- OutPatient
+
+InPatient ..|> MedicalRecord
+OutPatient ..|> MedicalRecord
+
+@enduml
