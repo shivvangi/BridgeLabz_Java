@@ -1,0 +1,46 @@
+
+' ============================================================
+' File Name : OnlineFoodDeliverySystem.puml
+' Description : UML Class Diagram for Online Food Delivery
+' Concepts : Encapsulation, Inheritance, Polymorphism,
+'            Abstract Class and Interface
+' ============================================================
+
+@startuml
+
+title Online Food Delivery System - Class Diagram
+
+abstract class FoodItem {
+    - itemName : String
+    - price : double
+    - quantity : int
+    + getItemName() : String
+    + getPrice() : double
+    + getQuantity() : int
+    + setQuantity(quantity : int) : void
+    {abstract} + calculateTotalPrice() : double
+    + getItemDetails() : void
+}
+
+class VegItem {
+    - packagingCharge : double
+    + calculateTotalPrice() : double
+}
+
+class NonVegItem {
+    - additionalCharge : double
+    + calculateTotalPrice() : double
+}
+
+interface Discountable {
+    + applyDiscount() : double
+    + getDiscountDetails() : String
+}
+
+FoodItem <|-- VegItem
+FoodItem <|-- NonVegItem
+
+VegItem ..|> Discountable
+NonVegItem ..|> Discountable
+
+@enduml
