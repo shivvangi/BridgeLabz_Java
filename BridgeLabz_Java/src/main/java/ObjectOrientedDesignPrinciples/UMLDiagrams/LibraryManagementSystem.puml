@@ -1,0 +1,52 @@
+
+' ============================================================
+' File Name : LibraryManagementSystem.puml
+' Description : UML Class Diagram for Library Management System
+' Concepts : Encapsulation, Inheritance, Polymorphism,
+'            Abstract Class and Interface
+' ============================================================
+
+@startuml
+
+title Library Management System - Class Diagram
+
+abstract class LibraryItem {
+    - itemId : int
+    - title : String
+    - author : String
+    + getItemId() : int
+    + getTitle() : String
+    + getAuthor() : String
+    {abstract} + getLoanDuration() : int
+    + getItemDetails() : void
+}
+
+class Book {
+    - genre : String
+    + getLoanDuration() : int
+}
+
+class Magazine {
+    - issueNumber : int
+    + getLoanDuration() : int
+}
+
+class DVD {
+    - duration : int
+    + getLoanDuration() : int
+}
+
+interface Reservable {
+    + reserveItem() : void
+    + checkAvailability() : boolean
+}
+
+LibraryItem <|-- Book
+LibraryItem <|-- Magazine
+LibraryItem <|-- DVD
+
+Book ..|> Reservable
+Magazine ..|> Reservable
+DVD ..|> Reservable
+
+@enduml
