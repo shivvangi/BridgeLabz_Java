@@ -1,0 +1,56 @@
+
+' ============================================================
+' File Name : ECommercePlatform.puml
+' Description : UML Class Diagram for E-Commerce Platform
+' Concepts : Encapsulation, Inheritance, Polymorphism,
+'            Abstract Class and Interface
+' ============================================================
+
+@startuml
+
+title E-Commerce Platform - Class Diagram
+
+abstract class Product {
+    - productId : int
+    - name : String
+    - price : double
+    + getProductId() : int
+    + getName() : String
+    + getPrice() : double
+    + setName(name : String) : void
+    + setPrice(price : double) : void
+    {abstract} + calculateDiscount() : double
+}
+
+class Electronics {
+    - warrantyPeriod : int
+    + calculateDiscount() : double
+    + calculateTax() : double
+    + getTaxDetails() : String
+}
+
+class Clothing {
+    - size : String
+    + calculateDiscount() : double
+}
+
+class Groceries {
+    - expiryDate : String
+    + calculateDiscount() : double
+    + calculateTax() : double
+    + getTaxDetails() : String
+}
+
+interface Taxable {
+    + calculateTax() : double
+    + getTaxDetails() : String
+}
+
+Product <|-- Electronics
+Product <|-- Clothing
+Product <|-- Groceries
+
+Electronics ..|> Taxable
+Groceries ..|> Taxable
+
+@enduml
