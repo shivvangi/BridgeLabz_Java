@@ -1,0 +1,53 @@
+
+' ============================================================
+' File Name : RideHailingApplication.puml
+' Description : UML Class Diagram for Ride-Hailing Application
+' Concepts : Encapsulation, Inheritance, Polymorphism,
+'            Abstract Class and Interface
+' ============================================================
+
+@startuml
+
+title Ride-Hailing Application - Class Diagram
+
+abstract class Vehicle {
+    - vehicleId : String
+    - driverName : String
+    - ratePerKm : double
+    + getVehicleId() : String
+    + getDriverName() : String
+    + getRatePerKm() : double
+    + setRatePerKm(rate : double) : void
+    {abstract} + calculateFare(distance : double) : double
+    + getVehicleDetails() : void
+}
+
+class Car {
+    - carType : String
+    + calculateFare(distance : double) : double
+}
+
+class Bike {
+    - bikeType : String
+    + calculateFare(distance : double) : double
+}
+
+class Auto {
+    - autoType : String
+    + calculateFare(distance : double) : double
+}
+
+interface GPS {
+    + getCurrentLocation() : String
+    + updateLocation(location : String) : void
+}
+
+Vehicle <|-- Car
+Vehicle <|-- Bike
+Vehicle <|-- Auto
+
+Car ..|> GPS
+Bike ..|> GPS
+Auto ..|> GPS
+
+@enduml
