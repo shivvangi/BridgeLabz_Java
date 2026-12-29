@@ -1,0 +1,47 @@
+
+' ============================================================
+' File Name : EmployeeManagementSystem.puml
+' Description : UML Class Diagram for Employee Management System
+' Concepts : Encapsulation, Inheritance, Polymorphism,
+'            Abstract Class and Interface
+' ============================================================
+
+@startuml
+
+title Employee Management System - Class Diagram
+
+abstract class Employee {
+    - employeeId : int
+    - name : String
+    - baseSalary : double
+    + getEmployeeId() : int
+    + getName() : String
+    + getBaseSalary() : double
+    + setName(name : String) : void
+    + setBaseSalary(salary : double) : void
+    {abstract} + calculateSalary() : double
+    + displayDetails() : void
+}
+
+class FullTimeEmployee {
+    - fixedSalary : double
+    + calculateSalary() : double
+}
+
+class PartTimeEmployee {
+    - workHours : int
+    - hourlyRate : double
+    + calculateSalary() : double
+}
+
+interface Department {
+    + assignDepartment(department : String) : void
+    + getDepartmentDetails() : String
+}
+
+Employee <|-- FullTimeEmployee
+Employee <|-- PartTimeEmployee
+
+Employee ..|> Department
+
+@enduml
