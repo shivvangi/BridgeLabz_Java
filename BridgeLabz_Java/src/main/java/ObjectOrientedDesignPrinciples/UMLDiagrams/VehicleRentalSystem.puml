@@ -1,0 +1,53 @@
+
+' ============================================================
+' File Name : VehicleRentalSystem.puml
+' Description : UML Class Diagram for Vehicle Rental System
+' Concepts : Encapsulation, Inheritance, Polymorphism,
+'            Abstract Class and Interface
+' ============================================================
+
+@startuml
+
+title Vehicle Rental System - Class Diagram
+
+abstract class Vehicle {
+    - vehicleNumber : String
+    - type : String
+    - rentalRate : double
+    + getVehicleNumber() : String
+    + getType() : String
+    + getRentalRate() : double
+    + setRentalRate(rate : double) : void
+    {abstract} + calculateRentalCost(days : int) : double
+}
+
+class Car {
+    - seatingCapacity : int
+    + calculateRentalCost(days : int) : double
+}
+
+class Bike {
+    - engineCapacity : int
+    + calculateRentalCost(days : int) : double
+}
+
+class Truck {
+    - loadCapacity : double
+    + calculateRentalCost(days : int) : double
+}
+
+interface Insurable {
+    - policyNumber : String
+    + calculateInsurance() : double
+    + getInsuranceDetails() : String
+}
+
+Vehicle <|-- Car
+Vehicle <|-- Bike
+Vehicle <|-- Truck
+
+Car ..|> Insurable
+Bike ..|> Insurable
+Truck ..|> Insurable
+
+@enduml
