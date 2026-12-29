@@ -1,0 +1,46 @@
+
+' ============================================================
+' File Name : BankingSystem.puml
+' Description : UML Class Diagram for Banking System
+' Concepts : Encapsulation, Inheritance, Polymorphism,
+'            Abstract Class and Interface
+' ============================================================
+
+@startuml
+
+title Banking System - Class Diagram
+
+abstract class BankAccount {
+    - accountNumber : String
+    - holderName : String
+    - balance : double
+    + getAccountNumber() : String
+    + getHolderName() : String
+    + getBalance() : double
+    + deposit(amount : double) : void
+    + withdraw(amount : double) : void
+    {abstract} + calculateInterest() : double
+}
+
+class SavingsAccount {
+    - interestRate : double
+    + calculateInterest() : double
+}
+
+class CurrentAccount {
+    - overdraftLimit : double
+    + calculateInterest() : double
+}
+
+interface Loanable {
+    + applyForLoan(amount : double) : void
+    + calculateLoanEligibility() : boolean
+}
+
+BankAccount <|-- SavingsAccount
+BankAccount <|-- CurrentAccount
+
+SavingsAccount ..|> Loanable
+CurrentAccount ..|> Loanable
+
+@enduml
